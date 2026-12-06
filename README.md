@@ -64,6 +64,16 @@ An offline-first catalog management and daily billing workspace built for **Banw
 └── README.md                     # Project documentation
 ```
 
+## Screenshots
+
+| Manufacturer Catalog & Series | Bill of Supply & GST Calculation |
+| :---: | :---: |
+| <img src="docs/screenshots/catalog-overview.png" alt="Manufacturer Catalog and Series View" width="420" /> | <img src="docs/screenshots/bill-editor.png" alt="Bill of Supply Editor with GST" width="420" /> |
+
+| Calendar Bill History | Custom Themes & Scaling |
+| :---: | :---: |
+| <img src="docs/screenshots/calendar-bills.png" alt="Calendar Bill Preview" width="420" /> | <img src="docs/screenshots/themes-ui.png" alt="Theme and UI Scaling Options" width="420" /> |
+
 ---
 
 ## 🚀 Getting Started
