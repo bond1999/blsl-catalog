@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import "./global.css";
+import React, { useState } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import LaunchHubScreen, { ResourceId } from './src/screens/LaunchHubScreen';
+import WorkspaceScreen from './src/screens/WorkspaceScreen';
 
 export default function App() {
+  const [activeScreen, setActiveScreen] = useState<'hub' | ResourceId>('hub');
+  const [hasPlayedIntro, setHasPlayedIntro] = useState(false);
+
+  const handleSelectResource = (id: ResourceId) => {
+    setHasPlayedIntro(true);
+    setActiveScreen(id);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      {activeScreen === 'hub' ? (
+        <LaunchHubScreen
+          onSelectResource={handleSelectResource}
+          skipIntro={hasPlayedIntro}
+        />
+      ) : (
+        <WorkspaceScreen onGoHome={() => setActiveScreen('hub')} />
+      )}
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
